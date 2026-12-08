@@ -22,7 +22,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-dark.svg">
-    <img src="docs/assets/hero-light.svg" alt="Six ledger entries in a row, each a notched block above its bank entry. Five pairs key together, tab in socket. In one pair the socket is in the wrong place, so the bank entry sits a step lower, and that pair is cobalt." width="880">
+    <img src="docs/assets/hero-light.svg" alt="Six ledger entries in a row, each a notched block on its bank entry. Five pairs key together, tab in socket. The pair labelled exception does not: its tab misses the socket, so the ledger entry rides above the bank entry, and that pair is cobalt." width="880">
   </picture>
 </p>
 
