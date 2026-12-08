@@ -22,7 +22,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-dark.svg">
-    <img src="docs/assets/hero-light.svg" alt="Two rows of notched blocks, ledger entries above and statement entries below. Most pairs interlock. One statement is missing, one does not fit its tab, and one is too short." width="880">
+    <img src="docs/assets/hero-light.svg" alt="Six ledger entries in a row, each a notched block above its bank entry. Five pairs key together, tab in socket. In one pair the socket is in the wrong place, so the bank entry sits a step lower, and that pair is cobalt." width="880">
   </picture>
 </p>
 

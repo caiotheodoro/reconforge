@@ -8,6 +8,11 @@ The figure is R_w for each training seed of one recipe, with the two standard
 deviations and the claimed margin drawn as bars on the same scale. Every number
 shown is a string read from paper/generated/tab_seeds.tex or
 paper/generated/numbers.tex. Nothing is typed by hand and nothing is rounded.
+
+Tones follow docs/brand.md: marks, labels and numbers in ink, tracks in the
+second mass step, the note in muted. Light marks look heavier on a dark page,
+so the dark file draws its dots and bars a step thinner. The figure carries no
+title; the README caption under it says what it is.
 """
 
 from __future__ import annotations
@@ -20,14 +25,15 @@ ROOT = Path(__file__).resolve().parents[1]
 GENERATED = ROOT / "paper" / "generated"
 OUT = ROOT / "docs" / "assets"
 THEMES = {
-    "light": {"ink": "#111111", "muted": "#666660"},
-    "dark": {"ink": "#fffff5", "muted": "#9a9a90"},
+    "light": {"ink": "#111111", "rule": "#d9d8cb", "muted": "#666660", "dot": 8, "bar": 12},
+    "dark": {"ink": "#fffff5", "rule": "#2f3742", "muted": "#9a9a90", "dot": 7, "bar": 10},
 }
 FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
 W = 880
-SIZE = 23  # 10 px when the README shows the figure 390 px wide
+SIZE = 23  # labels, numbers and the note; 10 px when the figure is 390 px wide
 PLOT_L, PLOT_R = 320, 770
 ROW = 44
+GROUP_GAP = 14  # extra space between the dots, the bars and the note
 SPREAD_ROWS = ("SD of four", "SD of the three fresh runs")
 
 
@@ -68,38 +74,38 @@ def render(theme: str) -> str:
         )
 
     title = "R_w by training seed, one recipe"
-    sub = (
+    note = (
         f"{mac['nPoolTasks']}-task development pool, seed {mac['devPoolSeed']}; "
         "bars use the scale of the dots"
     )
     seeds = [(f"seed {label}", value) for label, value in runs]
     described = "; ".join(f"{label} {value}" for label, value in [*seeds, *bars])
-    y = 122
-    height = y + ROW * (len(runs) + len(bars)) + 4
+    y = 24
+    height = y + ROW * (len(runs) + len(bars)) + 2 * GROUP_GAP + 18
     out = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {height}" role="img" '
         f'font-family="{FONT}">',
-        f"<title>{title}. {sub}. {described}</title>",
-        text(8, 34, title, c["ink"]),
-        text(8, 66, sub, c["muted"]),
+        f"<title>{title}. {note}. {described}</title>",
     ]
     for label, value in seeds:
         cx = PLOT_L + (float(value) - lo) * unit
         out += [
             text(8, y + 8, label, c["ink"]),
-            f'<path fill="{c["muted"]}" d="M{PLOT_L} {y - 1}h{PLOT_R - PLOT_L}v2h-{PLOT_R - PLOT_L}z"/>',
-            f'<circle cx="{cx:.1f}" cy="{y}" r="8" fill="{c["ink"]}"/>',
+            f'<path fill="{c["rule"]}" d="M{PLOT_L} {y - 1}h{PLOT_R - PLOT_L}v2h-{PLOT_R - PLOT_L}z"/>',
+            f'<circle cx="{cx:.1f}" cy="{y}" r="{c["dot"]}" fill="{c["ink"]}"/>',
             text(W - 8, y + 8, value, c["ink"], "end"),
         ]
         y += ROW
-    y += 14
+    y += GROUP_GAP
     for label, value in bars:
+        length, thick = float(value) * unit, c["bar"]
         out += [
             text(8, y + 8, label, c["ink"]),
-            f'<path fill="{c["ink"]}" d="M{PLOT_L} {y - 6}h{float(value) * unit:.1f}v12h-{float(value) * unit:.1f}z"/>',
+            f'<path fill="{c["ink"]}" d="M{PLOT_L} {y - thick / 2:g}h{length:.1f}v{thick}h-{length:.1f}z"/>',
             text(W - 8, y + 8, value, c["ink"], "end"),
         ]
         y += ROW
+    out.append(text(8, y + GROUP_GAP + 8, note, c["muted"]))
     out.append("</svg>")
     return "\n".join(out) + "\n"
 

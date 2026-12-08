@@ -1,30 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 434" role="img" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 378" role="img" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
 <title>R_w by training seed, one recipe. 300-task development pool, seed 13; bars use the scale of the dots. seed 202 0.7457; seed 303 0.8198; seed 101 0.8353; seed 7 (shipped) 0.9451; SD of four 0.0823; SD of the three fresh runs 0.0479; claimed margin 0.0288</title>
-<text x="8" y="34" fill="#111111" font-size="23" text-anchor="start">R_w by training seed, one recipe</text>
-<text x="8" y="66" fill="#666660" font-size="23" text-anchor="start">300-task development pool, seed 13; bars use the scale of the dots</text>
-<text x="8" y="130" fill="#111111" font-size="23" text-anchor="start">seed 202</text>
-<path fill="#666660" d="M320 121h450v2h-450z"/>
-<circle cx="363.5" cy="122" r="8" fill="#111111"/>
-<text x="872" y="130" fill="#111111" font-size="23" text-anchor="end">0.7457</text>
-<text x="8" y="174" fill="#111111" font-size="23" text-anchor="start">seed 303</text>
-<path fill="#666660" d="M320 165h450v2h-450z"/>
-<circle cx="498.4" cy="166" r="8" fill="#111111"/>
-<text x="872" y="174" fill="#111111" font-size="23" text-anchor="end">0.8198</text>
-<text x="8" y="218" fill="#111111" font-size="23" text-anchor="start">seed 101</text>
-<path fill="#666660" d="M320 209h450v2h-450z"/>
-<circle cx="526.6" cy="210" r="8" fill="#111111"/>
-<text x="872" y="218" fill="#111111" font-size="23" text-anchor="end">0.8353</text>
-<text x="8" y="262" fill="#111111" font-size="23" text-anchor="start">seed 7 (shipped)</text>
-<path fill="#666660" d="M320 253h450v2h-450z"/>
-<circle cx="726.5" cy="254" r="8" fill="#111111"/>
-<text x="872" y="262" fill="#111111" font-size="23" text-anchor="end">0.9451</text>
-<text x="8" y="320" fill="#111111" font-size="23" text-anchor="start">SD of four</text>
-<path fill="#111111" d="M320 306h149.8v12h-149.8z"/>
-<text x="872" y="320" fill="#111111" font-size="23" text-anchor="end">0.0823</text>
-<text x="8" y="364" fill="#111111" font-size="23" text-anchor="start">SD of the three fresh runs</text>
-<path fill="#111111" d="M320 350h87.2v12h-87.2z"/>
-<text x="872" y="364" fill="#111111" font-size="23" text-anchor="end">0.0479</text>
-<text x="8" y="408" fill="#111111" font-size="23" text-anchor="start">claimed margin</text>
-<path fill="#111111" d="M320 394h52.4v12h-52.4z"/>
-<text x="872" y="408" fill="#111111" font-size="23" text-anchor="end">0.0288</text>
+<text x="8" y="32" fill="#111111" font-size="23" text-anchor="start">seed 202</text>
+<path fill="#d9d8cb" d="M320 23h450v2h-450z"/>
+<circle cx="363.5" cy="24" r="8" fill="#111111"/>
+<text x="872" y="32" fill="#111111" font-size="23" text-anchor="end">0.7457</text>
+<text x="8" y="76" fill="#111111" font-size="23" text-anchor="start">seed 303</text>
+<path fill="#d9d8cb" d="M320 67h450v2h-450z"/>
+<circle cx="498.4" cy="68" r="8" fill="#111111"/>
+<text x="872" y="76" fill="#111111" font-size="23" text-anchor="end">0.8198</text>
+<text x="8" y="120" fill="#111111" font-size="23" text-anchor="start">seed 101</text>
+<path fill="#d9d8cb" d="M320 111h450v2h-450z"/>
+<circle cx="526.6" cy="112" r="8" fill="#111111"/>
+<text x="872" y="120" fill="#111111" font-size="23" text-anchor="end">0.8353</text>
+<text x="8" y="164" fill="#111111" font-size="23" text-anchor="start">seed 7 (shipped)</text>
+<path fill="#d9d8cb" d="M320 155h450v2h-450z"/>
+<circle cx="726.5" cy="156" r="8" fill="#111111"/>
+<text x="872" y="164" fill="#111111" font-size="23" text-anchor="end">0.9451</text>
+<text x="8" y="222" fill="#111111" font-size="23" text-anchor="start">SD of four</text>
+<path fill="#111111" d="M320 208h149.8v12h-149.8z"/>
+<text x="872" y="222" fill="#111111" font-size="23" text-anchor="end">0.0823</text>
+<text x="8" y="266" fill="#111111" font-size="23" text-anchor="start">SD of the three fresh runs</text>
+<path fill="#111111" d="M320 252h87.2v12h-87.2z"/>
+<text x="872" y="266" fill="#111111" font-size="23" text-anchor="end">0.0479</text>
+<text x="8" y="310" fill="#111111" font-size="23" text-anchor="start">claimed margin</text>
+<path fill="#111111" d="M320 296h52.4v12h-52.4z"/>
+<text x="872" y="310" fill="#111111" font-size="23" text-anchor="end">0.0288</text>
+<text x="8" y="368" fill="#666660" font-size="23" text-anchor="start">300-task development pool, seed 13; bars use the scale of the dots</text>
 </svg>
