@@ -1,6 +1,30 @@
-# ReconForge
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/mark-dark.svg">
+    <img src="docs/assets/mark-light.svg" alt="" width="72" height="72" align="absmiddle">
+  </picture>
+  &nbsp;ReconForge
+</h1>
+<div align="center">
 
 **A financial back-office reconciliation benchmark, a LoRA fine-tune of Qwen3-1.7B scored on it, and the retraction of the claim that the fine-tune beats a frontier model.**
+
+</div>
+
+<p align="center">
+  <a href="https://github.com/caiotheodoro/reconforge/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/caiotheodoro/reconforge/ci.yml?branch=main&style=flat-square&label=ci&labelColor=111111" alt="CI status"></a>
+  <a href="https://doi.org/10.5281/zenodo.24483799"><img src="https://img.shields.io/badge/doi-10.5281%2Fzenodo.24483799-666660?style=flat-square&labelColor=111111" alt="DOI: 10.5281/zenodo.24483799"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-666660?style=flat-square&labelColor=111111" alt="License: Apache-2.0"></a>
+</p>
+
+<p align="center"><a href="#-status-the-headline-is-retracted"><strong>Status</strong></a> · <a href="#the-published-run-kept-for-the-record">Published run</a> · <a href="#run">Run</a> · <a href="#honest-limits">Limits</a></p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-dark.svg">
+    <img src="docs/assets/hero-light.svg" alt="Two rows of notched blocks, ledger entries above and statement entries below. Most pairs interlock. One statement is missing, one does not fit its tab, and one is too short." width="880">
+  </picture>
+</p>
 
 > ## ⚠ Status: the headline is retracted
 >
@@ -41,6 +65,15 @@
 > headline with no box, and `PRE-REGISTRATION.md` was not public (it was tagged
 > in a local copy, with no third-party timestamp).
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/fig-seed-spread-dark.svg">
+    <img src="docs/assets/fig-seed-spread-light.svg" alt="Dot plot of R_w for the four training seeds of one recipe, with both standard deviations and the claimed margin drawn as bars on the same scale. The numbers are the ones in the box above." width="720">
+  </picture>
+</p>
+
+R_w for four training seeds of one recipe on the 300-task seed-13 pool. The bars are both standard deviations and the claimed margin, on the scale of the dots. The margin comes from the 800-task seed-777 pool, and DeepSeek was not scored on the seed-13 pool. Every number is read from `paper/generated/tab_seeds.tex` and `paper/generated/numbers.tex` by `python3 scripts/make_readme_figure.py`.
+
 ## The published run, kept for the record
 
 > The table is the retracted headline's run, shown because it is the artifact the
@@ -68,6 +101,33 @@ some clean-pair precision for its HIGH-severity recall. R_w alone is gameable:
 a degenerate always-ESCALATE model scores R_w 0.6673 at accuracy 0.0 on this
 800-task pool — and the base model scores 0.6002, *below* that floor (see
 `docs/BENCHMARK.md`). Regenerate with `uv run python model/scripts/rescore_flag_metrics.py`.
+
+## Run
+
+```sh
+make sync && make validate   # forge, knowledge, model, system suites and the paper checks
+make paper                   # regenerate the paper's numbers, tables, figures and PDF
+make study                   # pilot benchmark (400 tasks, seed 7)
+docker compose up -d         # kafka, postgres, neo4j, redis
+```
+
+CI (`.github/workflows/ci.yml`) runs the forge tests and the paper checks. The
+model suite needs Apple silicon (`mlx-lm`) and the system suite a Temporal dev
+server, so those two run locally.
+
+See `docs/BENCHMARK.md`, `docs/DECISIONS.md`, `docs/THREATS-TO-VALIDITY.md`, and
+`model/README.md` (HF card).
+
+## Honest limits
+
+- Synthetic data only (the methodology is the subject, not live data).
+- DUPLICATE recall ≈ 0 — a representation problem, fixed in production by the
+  rule verifier pre-check, not the model (measured in B2).
+- Local fine-tuned judge kappa 0.37 (regressed from 0.74 by the rubric fix
+  that fixed the DeepSeek judge to 0.90) — open workstream, needs a
+  judge-specific fine-tune, not more prompting.
+- Base-model + eval numbers are self-measured on a self-built benchmark;
+  that's the point (the methodology is published with the numbers).
 
 ## The system
 
@@ -112,33 +172,6 @@ docs/       corpus, benchmark report, decision log, study results
 - **Studies**: S1-S6-era sweeps + B2 negative result (training-mix rebalancing
   hurts; distribution matching beats rebalancing) + C1 judge kappa golden
   set.
-
-## Honest limits
-
-- Synthetic data only (the methodology is the subject, not live data).
-- DUPLICATE recall ≈ 0 — a representation problem, fixed in production by the
-  rule verifier pre-check, not the model (measured in B2).
-- Local fine-tuned judge kappa 0.37 (regressed from 0.74 by the rubric fix
-  that fixed the DeepSeek judge to 0.90) — open workstream, needs a
-  judge-specific fine-tune, not more prompting.
-- Base-model + eval numbers are self-measured on a self-built benchmark;
-  that's the point (the methodology is published with the numbers).
-
-## Run
-
-```sh
-make sync && make validate   # forge, knowledge, model, system suites and the paper checks
-make paper                   # regenerate the paper's numbers, tables, figures and PDF
-make study                   # pilot benchmark (400 tasks, seed 7)
-docker compose up -d         # kafka, postgres, neo4j, redis
-```
-
-CI (`.github/workflows/ci.yml`) runs the forge tests and the paper checks. The
-model suite needs Apple silicon (`mlx-lm`) and the system suite a Temporal dev
-server, so those two run locally.
-
-See `docs/BENCHMARK.md`, `docs/DECISIONS.md`, `docs/THREATS-TO-VALIDITY.md`, and
-`model/README.md` (HF card).
 
 ## Data and license
 
